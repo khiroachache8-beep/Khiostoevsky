@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khiostoevsky</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Tahoma, sans-serif;
+  background: #fff5fa;
+  color: #49364d;
+  text-align: center;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  background: linear-gradient(120deg,#e8a9c2,#9275b5);
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+/* شاشة البداية */
+#welcome {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: linear-gradient(135deg,#fce4ef,#e8ddf5);
+}
+
+#welcome h1 {
+  font-size: 43px;
+  color: #a75b86;
+  letter-spacing: 1px;
+}
+
+#welcome p {
+  color: #765078;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+/* الموقع */
+#website {
+  display: none;
+}
+
+header {
+  padding: 30px 15px;
+  background: #f9e5ef;
+}
+
+header h1 {
+  color: #a75b86;
+  font-size: 32px;
+}
+
+.container {
+  max-width: 550px;
+  margin: auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 25px 18px;
+  border-radius: 22px;
+  margin: 20px 0;
+  box-shadow: 0 5px 20px #b88aa322;
+}
+
+.card h2 {
+  color: #a75b86;
+}
+
+.content {
+  display: none;
+}
+
+.content p {
+  line-height: 2.1;
+  font-size: 17px;
+}
+
+.flower {
+  font-size: 55px;
+  margin: 15px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  border: 2px solid #e8c5da;
+  border-radius: 15px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+footer {
+  padding: 25px;
+  color: #997d9e;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+<section id="welcome">
+  <h1>Khiostoevsky</h1>
+
+  <p>By the creator of Khiostoevsky</p>
+
+  <button onclick="enterWebsite()">
+    Enter the website
+  </button>
+</section>
+
+<!-- الموقع الرئيسي -->
+<div id="website">
+
+<header>
+  <h1>Khiostoevsky</h1>
+  <p>Welcome to my website</p>
+</header>
+
+<div class="container">
+
+  <!-- الصفحة الرئيسية -->
+  <div id="home">
+
+    <div class="card">
+      <div class="flower">🤲</div>
+      <h2>الدعاء لجدتي</h2>
+      <p>دعاء بالرحمة والمغفرة لجدتي.</p>
+
+      <button onclick="showPage('dua')">
+        اقرأ الدعاء
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="flower">✨</div>
+      <h2>نصيحة اليوم</h2>
+      <p>نصائح وكلمات من اختياري.</p>
+
+      <button onclick="showPage('advice')">
+        اقرأ النصيحة
+      </button>
+    </div>
+
+  </div>
+
+  <!-- صفحة الدعاء -->
+  <div id="dua" class="content card">
+
+    <h2>🤍 الدعاء لجدتي</h2>
+    <div class="flower">🌹</div>
+
+    <p>
+      اللهم ارحم جدتي رحمةً واسعة،
+      واغفر لها ذنوبها، وأنر قبرها،
+      وآنس وحشتها، واجعل قبرها روضة
+      من رياض الجنة. اللهم ارزقها
+      الفردوس الأعلى دون حساب ولا سابق
+      عذاب، واجمعنا بها في جنتك يا أرحم
+      الراحمين.
+    </p>
+
+    <h3>اللهم آمين 🤲</h3>
+
+    <button onclick="showPage('home')">
+      العودة للرئيسية
+    </button>
+  </div>
+
+  <!-- صفحة النصائح -->
+  <div id="advice" class="content card">
+
+    <h2>✨ نصيحة اليوم</h2>
+
+    <p id="myAdvice">
+      لا توجد نصيحة بعد.
+    </p>
+
+    <textarea id="adviceInput"
+      placeholder="اكتب نصيحتك هنا..."></textarea>
+
+    <button onclick="saveAdvice()">
+      حفظ النصيحة
+    </button>
+
+    <button onclick="showPage('home')">
+      العودة للرئيسية
+    </button>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>Khiostoevsky © 2026</p>
+</footer>
+
+</div>
+
+<script>
+
+// الدخول إلى الموقع
+function enterWebsite() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("website").style.display = "block";
+}
+
+// التنقل بين الخانات
+function showPage(page) {
+
+  document.getElementById("home").style.display =
+    page === "home" ? "block" : "none";
+
+  document.getElementById("dua").style.display =
+    page === "dua" ? "block" : "none";
+
+  document.getElementById("advice").style.display =
+    page === "advice" ? "block" : "none";
+}
+
+// حفظ النصيحة
+function saveAdvice() {
+
+  const value = document.getElementById("adviceInput").value.trim();
+
+  if (!value) {
+    alert("اكتب نصيحتك أولاً ❤️");
+    return;
+  }
+
+  localStorage.setItem("myAdvice", value);
+
+  document.getElementById("myAdvice").textContent = value;
+
+  alert("تم حفظ النصيحة بنجاح 🌸");
+}
+
+// استرجاع النصيحة المحفوظة
+const saved = localStorage.getItem("myAdvice");
+
+if (saved) {
+  document.getElementById("myAdvice").textContent = saved;
+}
+
+</script>
+
+</body>
+</html>
